@@ -1,6 +1,6 @@
 # scripts
 
-Tiny personal Violentmonkey userscripts. Today: **ArchWiki Copy as Markdown** and **Fluxer Docs Copy as Markdown** (copy a whole page or one section as Markdown; `unsafeWindow.a2m()` returns the whole-page Markdown). Published at `github.com/TheKoTech/userscripts` (public so raw URLs install without login). No license, by the user's choice.
+Tiny personal Violentmonkey userscripts. Today: **ArchWiki Copy as Markdown**, **Fluxer Docs Copy as Markdown** (namespace `a2m`, `unsafeWindow.a2m()`) and **Confluence Copy as Markdown** for the user's work wiki (namespace `c2m`, `unsafeWindow.c2m()` and `c2mSection(heading)`). Each copies a whole page or one section as Markdown; the hooks return Markdown without touching the clipboard. Published at `github.com/TheKoTech/userscripts` (public so raw URLs install without login). No license, by the user's choice.
 
 This is a Bay-synced repository: load the `workstation` skill. Node, Git, `gh` and browsers run on the workstation through `workstation.exec` / `workstation.git`, never on the server copy.
 
@@ -19,7 +19,7 @@ Follow the `plan-workflow` skill. The user owns behavior (what gets copied, butt
 ## Working rules
 
 - Clipboard output is the contract: blank lines, final newline, link URLs, table escaping, list indentation. Any change to it needs the user's OK.
-- Keep each userscript independently installable. Keep its `@name`, `@namespace a2m`, `@match`, `@grant` and `@run-at` lines; they identify existing installs.
+- Keep each userscript independently installable. Keep its `@name`, `@namespace`, `@match`, `@grant` and `@run-at` lines; they identify existing installs.
 - Plain JavaScript, no bundler, no npm dependencies in the shipped scripts.
 - `reference/` holds saved third-party pages: local test input only, gitignored, never published.
 

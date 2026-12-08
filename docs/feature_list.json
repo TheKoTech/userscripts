@@ -19,9 +19,19 @@
       "evidence": "2026-12-08 on the workstation: recorded from the original scripts (archwiki-systemd 52 outputs, from oldid=891352; fluxer-kubernetes 8; fluxer-authentication 175); two repeat runs match; mutation check: removing table pipe escaping fails 9 fluxer-authentication outputs. Gaps: no saved page with Starlight tabs; no Confluence page (script added by the user 2026-12-08, node --check only)"
     },
     {
+      "id": "feat-006",
+      "name": "Confluence output fixture",
+      "description": "Saved Confluence page(s) from the user in reference/, a fixture in test/capture.mjs for the c2m hooks (#c2m, .c2m-s, unsafeWindow.c2m), recorded expected output",
+      "dependencies": [
+        "feat-002"
+      ],
+      "status": "blocked",
+      "evidence": "Waits for the user to save a representative Confluence page into reference/"
+    },
+    {
       "id": "feat-003",
       "name": "Formatting and rename pass",
-      "description": "Move to archwiki/archwiki.user.js and fluxer/fluxer.user.js, format, rename I/K/D/M/S, add @version; output identical to feat-002 fixtures",
+      "description": "Move to archwiki/archwiki.user.js, fluxer/fluxer.user.js and confluence/confluence.user.js, format, rename single-letter functions (refactor-plan.md), add @version; output identical to the feat-002 fixtures",
       "dependencies": [
         "feat-002"
       ],
@@ -31,9 +41,10 @@
     {
       "id": "feat-004",
       "name": "Shared markdown.js",
-      "description": "Extract proven duplicates into shared/markdown.js (var markdownTools), loaded by @require; output identical to fixtures; publish the library commit",
+      "description": "Extract proven duplicates of all three scripts into shared/markdown.js (var markdownTools), loaded by @require; output identical to fixtures; publish the library commit",
       "dependencies": [
-        "feat-003"
+        "feat-003",
+        "feat-006"
       ],
       "status": "todo",
       "evidence": ""
