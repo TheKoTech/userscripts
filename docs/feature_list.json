@@ -58,6 +58,16 @@
       ],
       "status": "todo",
       "evidence": ""
+    },
+    {
+      "id": "feat-007",
+      "name": "Fluxer docs redesign",
+      "description": "Fluxer moved its docs to docs.fluxer.com (docs.fluxer.app redirects with 301) and redesigned them, still on Starlight. Add the docs.fluxer.com @match (keep .app for the old fixtures), copy Starlight tab labels as plain bold text instead of a link to the panel (user approved the output change), @version 2, fixture fluxer-docker",
+      "dependencies": [
+        "feat-003"
+      ],
+      "status": "done",
+      "evidence": "2026-12-08 on the workstation: scripts/check.sh passes; fluxer-docker 16 outputs recorded after review, only the tab-label lines changed; the other 235 outputs unchanged. Live check on docs.fluxer.com waits for the user (feat-005)"
     }
   ]
 }

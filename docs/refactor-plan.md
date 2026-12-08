@@ -6,7 +6,7 @@ Keep two independently installable scripts. First capture what each copies today
 
 The attached Bay repo is `scripts`. The two sources are `ArchWiki-copy-as-markdown.js` and `FluxerDocs-copy-as-markdown.js`. Both install at `document-idle`, add whole-page and section copy buttons, and expose `unsafeWindow.a2m` as a callable whole-page converter. It returns a string without writing to the clipboard. Preserve that hook when renaming internal functions.
 
-The untracked `reference/` directory contains saved Fluxer pages and their downloaded assets. Despite their similar filenames, the page headings are **Kubernetes** and **Authentication resource**. Their canonical paths are `/operator/kubernetes/` and `/http-api/authentication/`. Use these as local inputs. Stage the intended source and documentation explicitly for publication. There is no ArchWiki snapshot in this checkout.
+The untracked `reference/` directory contains saved Fluxer pages and their downloaded assets. Despite their similar filenames, the page headings are **Kubernetes** and **Authentication resource**. Their canonical paths are `/operator/kubernetes/` and `/http-api/authentication/`. (2026-12-08: Fluxer moved to `docs.fluxer.com`; `Docker _ Fluxer docs.html`, `/operator/docker/`, is the redesigned layout.) Use these as local inputs. Stage the intended source and documentation explicitly for publication. There is no ArchWiki snapshot in this checkout.
 
 ## Where to split the code
 

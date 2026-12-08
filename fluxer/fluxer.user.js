@@ -1,7 +1,8 @@
 // ==UserScript==
 // @name         Fluxer Docs Copy as Markdown
 // @namespace    a2m
-// @version      1
+// @version      2
+// @match        https://docs.fluxer.com/*
 // @match        https://docs.fluxer.app/*
 // @grant        GM_setClipboard
 // @grant        unsafeWindow
@@ -149,7 +150,9 @@
       .flatMap((panel) => {
         const labelId = panel.getAttribute('aria-labelledby'),
           tab = labelId && tabs.querySelector('#' + CSS.escape(labelId));
-        return [...(tab ? ['**' + renderInline(tab).trim() + '**'] : []), ...renderChildren(panel)];
+        // The tab is a link to its panel: keep only its text.
+        const label = tab ? [...tab.childNodes].map(renderInline).join('').trim() : '';
+        return [...(label ? ['**' + label + '**'] : []), ...renderChildren(panel)];
       });
 
   // Markdown blocks for one block element.

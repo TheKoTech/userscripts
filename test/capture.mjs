@@ -36,6 +36,13 @@ const fixtures = [
     file: 'Kubernetes _ Fluxer API - authentication.html',
     scripts: ['fluxer/fluxer.user.js'],
   },
+  {
+    // After the 2026-12 redesign and the move to docs.fluxer.com; has Starlight tabs.
+    name: 'fluxer-docker',
+    url: 'https://docs.fluxer.com/operator/docker/',
+    file: 'Docker _ Fluxer docs.html',
+    scripts: ['fluxer/fluxer.user.js'],
+  },
 ];
 
 // Stands in for Violentmonkey: GM_setClipboard records each copy, unsafeWindow is the page.
