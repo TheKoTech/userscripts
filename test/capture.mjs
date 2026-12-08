@@ -26,21 +26,21 @@ const fixtures = [
     url: 'https://wiki.archlinux.org/title/Systemd',
     file: 'archwiki-systemd.html',
     download: true,
-    scripts: ['archwiki/archwiki.user.js'],
+    scripts: ['markdown/archwiki.user.js'],
     hooks: A2M,
   },
   {
     name: 'fluxer-kubernetes',
     url: 'https://docs.fluxer.app/operator/kubernetes/',
     file: 'Kubernetes _ Fluxer API - kubernetes.html',
-    scripts: ['fluxer/fluxer.user.js'],
+    scripts: ['markdown/fluxer.user.js'],
     hooks: A2M,
   },
   {
     name: 'fluxer-authentication',
     url: 'https://docs.fluxer.app/http-api/authentication/',
     file: 'Kubernetes _ Fluxer API - authentication.html',
-    scripts: ['fluxer/fluxer.user.js'],
+    scripts: ['markdown/fluxer.user.js'],
     hooks: A2M,
   },
   {
@@ -48,7 +48,7 @@ const fixtures = [
     name: 'fluxer-docker',
     url: 'https://docs.fluxer.com/operator/docker/',
     file: 'Docker _ Fluxer docs.html',
-    scripts: ['fluxer/fluxer.user.js'],
+    scripts: ['markdown/fluxer.user.js'],
     hooks: A2M,
   },
 ];
@@ -64,7 +64,7 @@ for (const file of (await readdir(ref)).filter((f) => f.endsWith('.html')).sort(
       name: 'confluence-' + url.match(/\/pages\/(\d+)/)[1],
       url,
       file,
-      scripts: ['Confluence-copy-as-markdown.js'],
+      scripts: ['markdown/confluence.user.js'],
       hooks: C2M,
     });
 }

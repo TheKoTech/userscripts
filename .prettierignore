@@ -1,4 +1,2 @@
 reference/
 package-lock.json
-# Formatted with its refactor, once it has an output fixture (feat-006)
-Confluence-copy-as-markdown.js
