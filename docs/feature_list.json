@@ -11,12 +11,12 @@
     {
       "id": "feat-002",
       "name": "Baseline output fixtures",
-      "description": "Playwright harness on the workstation: serve reference/ pages under their canonical URLs, inject each original script, save exact a2m() and section-copy strings (stub GM_setClipboard). Add a live ArchWiki capture for the missing snapshot. See refactor-plan.md, Verification",
+      "description": "test/capture.mjs (playwright-core, system Chromium): serves reference/ pages under their canonical URLs offline, injects the scripts, records a2m() and every section-button copy into reference/expected/; checks one page button and that it copies a2m(). Run by scripts/check.sh",
       "dependencies": [
         "feat-001"
       ],
-      "status": "todo",
-      "evidence": ""
+      "status": "done",
+      "evidence": "2026-12-08 on the workstation: recorded from the original scripts (archwiki-systemd 52 outputs, from oldid=891352; fluxer-kubernetes 8; fluxer-authentication 175); two repeat runs match; mutation check: removing table pipe escaping fails 9 fluxer-authentication outputs. Gaps: no saved page with Starlight tabs; no Confluence page (script added by the user 2026-12-08, node --check only)"
     },
     {
       "id": "feat-003",

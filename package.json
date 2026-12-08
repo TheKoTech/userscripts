@@ -1,0 +1,11 @@
+{
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node test/capture.mjs",
+    "test:update": "node test/capture.mjs --update"
+  },
+  "devDependencies": {
+    "playwright-core": "1.65.2"
+  }
+}

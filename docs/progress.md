@@ -4,10 +4,12 @@ Per-feature detail and evidence: [feature_list.json](feature_list.json). Why eac
 
 ## State (2026-12-08)
 
-- feat-001 done: harness (AGENTS.md, docs/, scripts/check.sh) and public repo TheKoTech/userscripts; original scripts unchanged at the repo root. scripts/check.sh passes.
+- feat-001 done: harness and public repo TheKoTech/userscripts; original scripts unchanged at the repo root.
+- feat-002 done: output test `test/capture.mjs` with recorded output from the original ArchWiki and Fluxer scripts in `reference/expected/` (gitignored, local to the workstation). `scripts/check.sh` passes (node --check + output test).
+- Test gaps: no saved page with Starlight tabs; the Confluence script (added by the user 2026-12-08) has no saved page, so only `node --check` covers it.
 - Note: the user's global gitignore ignores `**/AGENTS.md`; it is force-added here, so edits to it are tracked normally.
-- Workstation: Node 24.19, `gh` logged in as TheKoTech, Chromium and Playwright browsers in `~/.cache/ms-playwright`.
+- Workstation: Node 24.19, `gh` logged in as TheKoTech, system Chromium 158 (used by the test).
 
 ## Next step
 
-feat-002: build the baseline output fixtures from the original scripts before touching their code ([refactor-plan.md](refactor-plan.md), "Verification before release").
+feat-003: move to `archwiki/archwiki.user.js` and `fluxer/fluxer.user.js`, format, rename (refactor-plan.md), add `@version`; update `fixtures[].scripts` in `test/capture.mjs`; output must match unchanged.

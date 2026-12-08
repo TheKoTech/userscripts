@@ -25,7 +25,7 @@ Follow the `plan-workflow` skill. The user owns behavior (what gets copied, butt
 
 ## Verification
 
-Run `scripts/check.sh` through `workstation.exec` and fix failures before claiming done. It runs `node --check` on every tracked-tree `.js` file outside `reference/`. Record what ran and its result in `docs/feature_list.json` `evidence`.
+Run `scripts/check.sh` through `workstation.exec` and fix failures before claiming done. It runs `node --check` on every `.js` file outside `reference/`, then the output test `test/capture.mjs`: each script runs on saved pages and every copy must match `reference/expected/` exactly. Re-record (`npm run test:update`) only for an output change the user approved. Record what ran and its result in `docs/feature_list.json` `evidence`.
 
 ## Git
 
