@@ -1,5 +1,5 @@
 // Output test: loads saved pages under their real URLs, runs the userscripts on them
-// and compares what they copy (a2m() and every section button) with the expected
+// and compares what they copy (the page hook, a2m() or c2m(), and every section button) with the expected
 // strings in reference/expected/. Pages and expected output are third-party
 // content, so both live in the gitignored reference/ folder.
 //
@@ -14,6 +14,10 @@ import { dirname, join } from 'node:path';
 const root = join(dirname(new URL(import.meta.url).pathname), '..');
 const ref = join(root, 'reference');
 
+// Hook and button names per script family; `section` is the per-heading hook, if any.
+const A2M = { page: 'a2m', pageButton: '#a2m', sectionButton: '.a2m-s' };
+const C2M = { page: 'c2m', pageButton: '#c2m', sectionButton: '.c2m-s', section: 'c2mSection' };
+
 // `scripts` are injected in order, like @require then the entry script.
 // `download`: fetched once into `file` when missing (no snapshot was saved by hand).
 const fixtures = [
@@ -23,18 +27,21 @@ const fixtures = [
     file: 'archwiki-systemd.html',
     download: true,
     scripts: ['archwiki/archwiki.user.js'],
+    hooks: A2M,
   },
   {
     name: 'fluxer-kubernetes',
     url: 'https://docs.fluxer.app/operator/kubernetes/',
     file: 'Kubernetes _ Fluxer API - kubernetes.html',
     scripts: ['fluxer/fluxer.user.js'],
+    hooks: A2M,
   },
   {
     name: 'fluxer-authentication',
     url: 'https://docs.fluxer.app/http-api/authentication/',
     file: 'Kubernetes _ Fluxer API - authentication.html',
     scripts: ['fluxer/fluxer.user.js'],
+    hooks: A2M,
   },
   {
     // After the 2026-12 redesign and the move to docs.fluxer.com; has Starlight tabs.
@@ -42,8 +49,25 @@ const fixtures = [
     url: 'https://docs.fluxer.com/operator/docker/',
     file: 'Docker _ Fluxer docs.html',
     scripts: ['fluxer/fluxer.user.js'],
+    hooks: A2M,
   },
 ];
+
+// Saved Confluence pages (work wiki) are found by their canonical link, so no page address
+// or identifier is written in this published file.
+for (const file of (await readdir(ref)).filter((f) => f.endsWith('.html')).sort()) {
+  const url = (await readFile(join(ref, file), 'utf8')).match(
+    /<link rel="canonical" href="(https:\/\/wiki\.maxim-team\.ru\/[^"]+)"/,
+  )?.[1];
+  if (url)
+    fixtures.push({
+      name: 'confluence-' + url.match(/\/pages\/(\d+)/)[1],
+      url,
+      file,
+      scripts: ['Confluence-copy-as-markdown.js'],
+      hooks: C2M,
+    });
+}
 
 // Stands in for Violentmonkey: GM_setClipboard records each copy, unsafeWindow is the page.
 const stub = () => {
@@ -72,26 +96,31 @@ async function capture(browser, fixture) {
   await page.goto(fixture.url, { waitUntil: 'load' });
   for (const script of fixture.scripts) await page.addScriptTag({ path: join(root, script) });
 
-  const files = { 'page.md': await page.evaluate(() => window.a2m()) };
-  const controls = await page.evaluate(() => ({
-    pageButtons: document.querySelectorAll('#a2m').length,
-    sectionButtons: document.querySelectorAll('.a2m-s').length,
-  }));
-  if (controls.pageButtons !== 1)
-    throw new Error(`${fixture.name}: ${controls.pageButtons} page buttons`);
-  const buttons = page.locator('.a2m-s');
-  for (let i = 0; i < controls.sectionButtons; i++) {
+  const { hooks } = fixture;
+  const files = { 'page.md': await page.evaluate((hook) => window[hook](), hooks.page) };
+  const pageButtons = await page.locator(hooks.pageButton).count();
+  if (pageButtons !== 1) throw new Error(`${fixture.name}: ${pageButtons} page buttons`);
+  const buttons = page.locator(hooks.sectionButton);
+  const sectionButtons = await buttons.count();
+  for (let i = 0; i < sectionButtons; i++) {
     await buttons.nth(i).evaluate((b) => b.click());
-    const [id, text] = await page.evaluate(() => [
-      decodeURIComponent(window.__copies.at(-1).match(/^Source: [^#\n]*#(.*)/)[1]),
-      window.__copies.at(-1),
-    ]);
+    const text = await page.evaluate(() => window.__copies.at(-1));
+    // The section hook, called on the button's heading, returns the same string.
+    if (
+      hooks.section &&
+      (await buttons
+        .nth(i)
+        .evaluate((b, hook) => window[hook](b.closest('h1,h2,h3,h4,h5,h6')), hooks.section)) !==
+        text
+    )
+      throw new Error(`${fixture.name}: section button ${i + 1} and ${hooks.section}() differ`);
+    const id = decodeURIComponent(text.match(/^Source: [^#\n]*(?:#(.*))?/)[1] ?? '');
     files[`section-${String(i + 1).padStart(3, '0')}-${id.replace(/[^\w.-]+/g, '_')}.md`] = text;
   }
-  // The whole-page button copies the same string as a2m().
-  await page.click('#a2m');
+  // The whole-page button copies the same string as the page hook.
+  await page.locator(hooks.pageButton).evaluate((b) => b.click());
   if ((await page.evaluate(() => window.__copies.at(-1))) !== files['page.md'])
-    throw new Error(`${fixture.name}: page button and a2m() differ`);
+    throw new Error(`${fixture.name}: page button and ${hooks.page}() differ`);
   await page.close();
   return files;
 }
