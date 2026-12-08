@@ -30,6 +30,13 @@ const fixtures = [
     hooks: A2M,
   },
   {
+    name: 'archwiki-dual-boot',
+    url: 'https://wiki.archlinux.org/title/Dual_boot_with_Windows',
+    file: 'Dual boot with Windows - ArchWiki.html',
+    scripts: ['markdown/archwiki.user.js'],
+    hooks: A2M,
+  },
+  {
     name: 'fluxer-kubernetes',
     url: 'https://docs.fluxer.app/operator/kubernetes/',
     file: 'Kubernetes _ Fluxer API - kubernetes.html',
@@ -94,6 +101,12 @@ async function capture(browser, fixture) {
   );
   await page.addInitScript(stub);
   await page.goto(fixture.url, { waitUntil: 'load' });
+  // A page saved with the userscript installed holds its dead buttons: remove them first.
+  await page.evaluate(
+    ({ pageButton, sectionButton }) =>
+      document.querySelectorAll(`${pageButton},${sectionButton}`).forEach((b) => b.remove()),
+    fixture.hooks,
+  );
   for (const script of fixture.scripts) await page.addScriptTag({ path: join(root, script) });
 
   const { hooks } = fixture;

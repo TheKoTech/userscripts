@@ -56,8 +56,8 @@
       "dependencies": [
         "feat-004"
       ],
-      "status": "in_progress",
-      "evidence": "2026-12-08: README written, pushed. Smoke test with the user pending"
+      "status": "done",
+      "evidence": "2026-12-08: README pushed; the user installed all three scripts from the raw URLs with auto-update. Live whole-page copies (ArchWiki systemd and Dual boot with Windows, Fluxer docs.fluxer.com Docker, Confluence Список ресурсов) are byte-identical to the test output for the same saved pages; a word check against each page's visible text finds no missing content. Dual boot added as fixture archwiki-dual-boot (26 outputs). Not seen live: section copies and the Confluence commit-conventions page"
     },
     {
       "id": "feat-007",
