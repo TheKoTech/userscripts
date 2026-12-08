@@ -1,0 +1,52 @@
+{
+  "features": [
+    {
+      "id": "feat-001",
+      "name": "Agent harness and GitHub repo",
+      "description": "AGENTS.md, docs/ state files, scripts/check.sh, public TheKoTech/userscripts with the original two scripts",
+      "dependencies": [],
+      "status": "done",
+      "evidence": "2026-12-08 on the workstation: scripts/check.sh passes (node --check on both original scripts); AGENTS.md force-added past the user global gitignore (user approved); repo created with gh repo create"
+    },
+    {
+      "id": "feat-002",
+      "name": "Baseline output fixtures",
+      "description": "Playwright harness on the workstation: serve reference/ pages under their canonical URLs, inject each original script, save exact a2m() and section-copy strings (stub GM_setClipboard). Add a live ArchWiki capture for the missing snapshot. See refactor-plan.md, Verification",
+      "dependencies": [
+        "feat-001"
+      ],
+      "status": "todo",
+      "evidence": ""
+    },
+    {
+      "id": "feat-003",
+      "name": "Formatting and rename pass",
+      "description": "Move to archwiki/archwiki.user.js and fluxer/fluxer.user.js, format, rename I/K/D/M/S, add @version; output identical to feat-002 fixtures",
+      "dependencies": [
+        "feat-002"
+      ],
+      "status": "todo",
+      "evidence": ""
+    },
+    {
+      "id": "feat-004",
+      "name": "Shared markdown.js",
+      "description": "Extract proven duplicates into shared/markdown.js (var markdownTools), loaded by @require; output identical to fixtures; publish the library commit",
+      "dependencies": [
+        "feat-003"
+      ],
+      "status": "todo",
+      "evidence": ""
+    },
+    {
+      "id": "feat-005",
+      "name": "Pinned release and README",
+      "description": "Pin @require to the published library SHA, README with raw install links and the release procedure, smoke-test raw installs in Violentmonkey with the user",
+      "dependencies": [
+        "feat-004"
+      ],
+      "status": "todo",
+      "evidence": ""
+    }
+  ]
+}
