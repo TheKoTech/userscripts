@@ -65,6 +65,9 @@ const CODE=c=>{
  if(sh){
   x=[...sh.querySelectorAll('.code .line')].map(l=>l.textContent.replace(/ /g,' ')).join('\n');
   lang=[...sh.classList].find(k=>!['syntaxhighlighter','nogutter','collapsed','printing'].includes(k))||''}
+ else if(c.querySelector('[data-code-lang]>code')){
+  // новый блок кода Confluence: span[data-code-lang]>code без pre
+  const cd=c.querySelector('[data-code-lang]>code');x=cd.textContent.replace(/\u00a0/g,' ').replace(/\n$/,'');lang=cd.parentElement.dataset.codeLang}
  else{
   const pre=c.querySelector('pre');x=pre?pre.textContent.replace(/\n$/,''):'';
   const m=(pre&&pre.getAttribute('data-syntaxhighlighter-params')||'').match(/brush:\s*([\w+#-]+)/);if(m)lang=m[1]}
