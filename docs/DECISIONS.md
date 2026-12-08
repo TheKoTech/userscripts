@@ -2,6 +2,10 @@
 
 Agent-made technical choices; the user may override any of them. Entry format: what was chosen, why, what was rejected. Newest first.
 
+## 2026-12-08 Markdown script layout and distribution
+
+Keep the three entries and their one plain JavaScript helper together in `markdown/` so they appear together in the explorer and leave room for unrelated scripts. This replaces the per-site folders and separate shared directory. Each entry loads the same published helper by commit SHA. A bundler or configurable renderer would add maintenance while each site still needs its own DOM traversal rules. See the [refactor plan](refactor-plan.md) for the split and release sequence.
+
 ## 2026-12-08: formatting and names (feat-003)
 
 - **Prettier** (`.prettierrc.json`: width 100, single quotes) formats the JavaScript; `scripts/check.sh` runs `prettier --check` on `*.js`/`*.mjs` only. It changes layout, never code, so it was safe as the first refactor step. Rejected: Markdown/JSON in the check (it pads tables into very wide rows), ESLint (no rule we need yet).

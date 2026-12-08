@@ -7,7 +7,7 @@ Per-feature detail and evidence: [feature_list.json](feature_list.json). Why eac
 - feat-001 done: harness and public repo TheKoTech/userscripts; original scripts unchanged at the repo root.
 - feat-002 done: output test `test/capture.mjs` with recorded output from the original ArchWiki and Fluxer scripts in `reference/expected/` (gitignored, local to the workstation). `scripts/check.sh` passes (node --check + output test).
 - feat-003 done for ArchWiki and Fluxer: `archwiki/archwiki.user.js`, `fluxer/fluxer.user.js`, formatted and renamed, `@version 1`; output unchanged.
-- Confluence script added by the user 2026-12-08, committed (public is fine, user) and part of the refactor (user). feat-006 waits for the user to save a Confluence page into `reference/`; until then only `node --check` covers it, so it stays at the repo root, unformatted (in `.prettierignore`).
+- Five Confluence reference pages are available. The approved refactor plan covers their baseline, a correction for nine empty code panels, the shared helper and release. Confluence is still at the repo root and has syntax coverage in the automated checks.
 - feat-007 done: Fluxer docs moved to docs.fluxer.com (redesign, still Starlight): new `@match`, tab labels copied as plain bold text, `@version 2`; new fixture `fluxer-docker` (has tabs). Not yet tried on the live site.
 - Known, unchanged (user's call): a list item with several paragraphs joins them with one newline, so renderers merge them.
 - Note: the user's global gitignore ignores `**/AGENTS.md`; it is force-added here, so edits to it are tracked normally.
@@ -15,5 +15,4 @@ Per-feature detail and evidence: [feature_list.json](feature_list.json). Why eac
 
 ## Next step
 
-1. User: save one or two representative Confluence pages (Save page as → complete) into `reference/` on the workstation; then feat-006.
-2. feat-004 (shared `markdown.js`) waits for feat-006, so the shared helpers are chosen from all three scripts at once.
+Start feat-006 by capturing the original Confluence page and section output from all five saved pages. Review the nine code-panel corrections before moving the entries to `markdown/`. Follow [the refactor plan](refactor-plan.md) for the remaining steps.

@@ -20,13 +20,13 @@
     },
     {
       "id": "feat-006",
-      "name": "Confluence output fixture and rename pass",
-      "description": "Saved Confluence page(s) from the user in reference/; a fixture in test/capture.mjs for the c2m hooks (#c2m, .c2m-s, unsafeWindow.c2m); record expected output from the original script; then move to confluence/confluence.user.js, format, rename like feat-003, remove it from .prettierignore",
+      "name": "Confluence baseline and code-panel correction",
+      "description": "Capture all five saved pages and their sections with the original script. Restore the nine missing code bodies and review the exact output changes before recording the corrected baseline.",
       "dependencies": [
         "feat-002"
       ],
-      "status": "blocked",
-      "evidence": "Waits for the user to save a representative Confluence page into reference/"
+      "status": "todo",
+      "evidence": "Five local snapshots inspected. The page and 32 section controls matched their hooks in the manual checks. Automated Confluence snapshots and the code-panel fix are pending."
     },
     {
       "id": "feat-003",
@@ -40,8 +40,8 @@
     },
     {
       "id": "feat-004",
-      "name": "Shared markdown.js",
-      "description": "Extract proven duplicates of all three scripts into shared/markdown.js (var markdownTools), loaded by @require; output identical to fixtures; publish the library commit",
+      "name": "Group Markdown scripts and extract shared helpers",
+      "description": "Move the three entries to markdown/, format and rename Confluence internals, and publish markdown/markdown-shared.js. Verify each step against the post-fix fixtures.",
       "dependencies": [
         "feat-003",
         "feat-006"
