@@ -2,6 +2,14 @@
 
 Agent-made technical choices; the user may override any of them. Entry format: what was chosen, why, what was rejected. Newest first.
 
+## 2026-12-08 No shared helper; Confluence fixtures by canonical link
+
+- **No `markdown-shared.js` / `@require`.** Revises the layout entry below. What all three entries share is about ten lines (whitespace-aware emphasis, clipboard write); ArchWiki and Fluxer also share about 35 lines of list, table and definition-list rendering, which Confluence does differently. A published helper pinned by SHA would add a second file to every install, a two-commit release for any helper change, and a harness path for it. That costs more than the duplicate lines. Rejected: the pinned `@require` helper (previous plan), a bundler. Revisit if a fourth Markdown script appears.
+- **Confluence fixtures found by `<link rel="canonical">`** in `reference/*.html`, named `confluence-<page id>` locally. The published test holds no work-wiki address or page id. Rejected: listing the URLs in `test/capture.mjs`.
+- **Per-fixture `hooks`** (page hook, page button, section button, optional section hook) instead of a second test.
+- **New Confluence code block** (`[data-code-lang] > code`): `textContent`, NBSP to space, `data-code-lang` as the fence language, like the brush name of the older macros.
+- Removed the SyntaxHighlighter `replace(/ /g, ' ')`: it replaced a space with a space, so output is unchanged.
+
 ## 2026-12-08 Markdown script layout and distribution
 
 Keep the three entries and their one plain JavaScript helper together in `markdown/` so they appear together in the explorer and leave room for unrelated scripts. This replaces the per-site folders and separate shared directory. Each entry loads the same published helper by commit SHA. A bundler or configurable renderer would add maintenance while each site still needs its own DOM traversal rules. See the [refactor plan](refactor-plan.md) for the split and release sequence.

@@ -25,13 +25,13 @@
       "dependencies": [
         "feat-002"
       ],
-      "status": "todo",
-      "evidence": "Five local snapshots inspected. The page and 32 section controls matched their hooks in the manual checks. Automated Confluence snapshots and the code-panel fix are pending."
+      "status": "done",
+      "evidence": "2026-12-08 on the workstation: test/capture.mjs finds the five saved Confluence pages by canonical link; baseline from the original script (pages 991628237 8 outputs, 858065154 6, 106541197 7, 64886191 15, 118392376 1; every section button equals c2mSection(heading), page button equals c2m()). Fix: the nine empty panels (all on 106541197) are [data-code-lang]>code blocks; diff vs the original baseline shows only their code bodies and the `shell` fence language. scripts/check.sh passes"
     },
     {
       "id": "feat-003",
       "name": "Formatting and rename pass",
-      "description": "Move to archwiki/archwiki.user.js and fluxer/fluxer.user.js, format with Prettier, rename single-letter functions (refactor-plan.md), add @version 1; output identical to the feat-002 fixtures. Confluence gets the same pass in feat-006",
+      "description": "Move to per-site folders (now markdown/, feat-004), format with Prettier, rename single-letter functions (refactor-plan.md), add @version 1; output identical to the feat-002 fixtures. Confluence gets the same pass in feat-006",
       "dependencies": [
         "feat-002"
       ],
@@ -40,24 +40,24 @@
     },
     {
       "id": "feat-004",
-      "name": "Group Markdown scripts and extract shared helpers",
-      "description": "Move the three entries to markdown/, format and rename Confluence internals, and publish markdown/markdown-shared.js. Verify each step against the post-fix fixtures.",
+      "name": "Group Markdown scripts",
+      "description": "Move the three entries to markdown/, format Confluence and expand its names. No shared helper (DECISIONS.md 2026-12-08)",
       "dependencies": [
         "feat-003",
         "feat-006"
       ],
-      "status": "todo",
-      "evidence": ""
+      "status": "done",
+      "evidence": "2026-12-08 on the workstation: scripts/check.sh passes, all 292 outputs byte-identical after move, Prettier and rename; mutation checks: joining table cells with a space fails 1 Confluence page, dropping the space in the quote prefix fails 3"
     },
     {
       "id": "feat-005",
-      "name": "Pinned release and README",
-      "description": "Pin @require to the published library SHA, README with raw install links and the release procedure, smoke-test raw installs in Violentmonkey with the user",
+      "name": "Release and README",
+      "description": "README with raw install links on master; Confluence @version 2; smoke-test raw installs in Violentmonkey with the user (whole page and sections; Fluxer on live docs.fluxer.com)",
       "dependencies": [
         "feat-004"
       ],
-      "status": "todo",
-      "evidence": ""
+      "status": "in_progress",
+      "evidence": "2026-12-08: README written, pushed. Smoke test with the user pending"
     },
     {
       "id": "feat-007",
