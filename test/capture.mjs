@@ -22,19 +22,19 @@ const fixtures = [
     url: 'https://wiki.archlinux.org/title/Systemd',
     file: 'archwiki-systemd.html',
     download: true,
-    scripts: ['ArchWiki-copy-as-markdown.js'],
+    scripts: ['archwiki/archwiki.user.js'],
   },
   {
     name: 'fluxer-kubernetes',
     url: 'https://docs.fluxer.app/operator/kubernetes/',
     file: 'Kubernetes _ Fluxer API - kubernetes.html',
-    scripts: ['FluxerDocs-copy-as-markdown.js'],
+    scripts: ['fluxer/fluxer.user.js'],
   },
   {
     name: 'fluxer-authentication',
     url: 'https://docs.fluxer.app/http-api/authentication/',
     file: 'Kubernetes _ Fluxer API - authentication.html',
-    scripts: ['FluxerDocs-copy-as-markdown.js'],
+    scripts: ['fluxer/fluxer.user.js'],
   },
 ];
 
@@ -57,7 +57,9 @@ async function capture(browser, fixture) {
   const page = await browser.newPage();
   // Only the saved document loads; every other request is refused, so runs are offline and repeatable.
   await page.route('**/*', (route) =>
-    route.request().url() === fixture.url ? route.fulfill({ path, contentType: 'text/html' }) : route.abort(),
+    route.request().url() === fixture.url
+      ? route.fulfill({ path, contentType: 'text/html' })
+      : route.abort(),
   );
   await page.addInitScript(stub);
   await page.goto(fixture.url, { waitUntil: 'load' });
@@ -68,7 +70,8 @@ async function capture(browser, fixture) {
     pageButtons: document.querySelectorAll('#a2m').length,
     sectionButtons: document.querySelectorAll('.a2m-s').length,
   }));
-  if (controls.pageButtons !== 1) throw new Error(`${fixture.name}: ${controls.pageButtons} page buttons`);
+  if (controls.pageButtons !== 1)
+    throw new Error(`${fixture.name}: ${controls.pageButtons} page buttons`);
   const buttons = page.locator('.a2m-s');
   for (let i = 0; i < controls.sectionButtons; i++) {
     await buttons.nth(i).evaluate((b) => b.click());
@@ -87,7 +90,9 @@ async function capture(browser, fixture) {
 }
 
 const update = process.argv.includes('--update');
-const browser = await chromium.launch({ executablePath: process.env.CHROMIUM ?? '/usr/bin/chromium' });
+const browser = await chromium.launch({
+  executablePath: process.env.CHROMIUM ?? '/usr/bin/chromium',
+});
 let failed = false;
 try {
   for (const fixture of fixtures) {
@@ -103,7 +108,8 @@ try {
     const expected = existsSync(dir) ? (await readdir(dir)).sort() : [];
     const actual = Object.keys(files).sort();
     const problems = [];
-    const list = (names) => names.slice(0, 5).join(', ') + (names.length > 5 ? `, … (${names.length})` : '');
+    const list = (names) =>
+      names.slice(0, 5).join(', ') + (names.length > 5 ? `, … (${names.length})` : '');
     const missing = expected.filter((n) => !actual.includes(n));
     const extra = actual.filter((n) => !expected.includes(n));
     if (missing.length) problems.push(`missing outputs: ${list(missing)}`);
@@ -111,12 +117,19 @@ try {
     for (const name of actual.filter((n) => expected.includes(n))) {
       const want = await readFile(join(dir, name), 'utf8');
       if (want === files[name]) continue;
-      const a = want.split('\n'), b = files[name].split('\n');
+      const a = want.split('\n'),
+        b = files[name].split('\n');
       const line = a.findIndex((l, i) => l !== b[i]);
-      problems.push(`${name}, line ${line + 1}:\n  expected ${JSON.stringify(a[line])}\n  got      ${JSON.stringify(b[line])}`);
+      problems.push(
+        `${name}, line ${line + 1}:\n  expected ${JSON.stringify(a[line])}\n  got      ${JSON.stringify(b[line])}`,
+      );
     }
     if (problems.length) failed = true;
-    console.log(problems.length ? `${fixture.name}: FAIL\n${problems.join('\n')}` : `${fixture.name}: ${actual.length} outputs match`);
+    console.log(
+      problems.length
+        ? `${fixture.name}: FAIL\n${problems.join('\n')}`
+        : `${fixture.name}: ${actual.length} outputs match`,
+    );
   }
 } finally {
   await browser.close();

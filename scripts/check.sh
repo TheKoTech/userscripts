@@ -1,6 +1,7 @@
 #!/bin/sh
-# The verification gate: syntax-checks every JavaScript file outside reference/, then
-# runs the output test (test/capture.mjs) when the gitignored reference/ pages exist.
+# The verification gate: syntax-checks every JavaScript file outside reference/, checks
+# JavaScript formatting (Prettier), then runs the output test (test/capture.mjs) when the gitignored
+# reference/ pages exist.
 #
 #   scripts/check.sh            from anywhere in the repo
 set -eu
@@ -13,8 +14,10 @@ find . -name '*.js' -not -path './reference/*' -not -path './.git/*' -not -path 
         node --check "$file"
     done
 
+[ -d node_modules ] || npm ci
+npx prettier --check '**/*.{js,mjs}'
+
 if [ -d reference/expected ]; then
-    [ -d node_modules ] || npm ci
     node test/capture.mjs
 else
     echo "skipped output test: no reference/expected (record it with npm run test:update)"

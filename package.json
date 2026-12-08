@@ -6,6 +6,7 @@
     "test:update": "node test/capture.mjs --update"
   },
   "devDependencies": {
-    "playwright-core": "1.65.2"
+    "playwright-core": "1.65.2",
+    "prettier": "3.10.2"
   }
 }

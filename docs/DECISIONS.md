@@ -2,6 +2,12 @@
 
 Agent-made technical choices; the user may override any of them. Entry format: what was chosen, why, what was rejected. Newest first.
 
+## 2026-12-08: formatting and names (feat-003)
+
+- **Prettier** (`.prettierrc.json`: width 100, single quotes) formats the JavaScript; `scripts/check.sh` runs `prettier --check` on `*.js`/`*.mjs` only. It changes layout, never code, so it was safe as the first refactor step. Rejected: Markdown/JSON in the check (it pads tables into very wide rows), ESLint (no rule we need yet).
+- **Names**: the plan's renames (`renderInline`, `renderChildren`, `renderBlock`, `pageMarkdown`, `sectionMarkdown`) plus every other one-letter helper and constant (`renderList`, `renderTable`, `fenceLanguage`, `SKIP`, `BLOCK_TAGS`…), with short comments on the non-obvious ones. Logic unchanged; `unsafeWindow.a2m` kept.
+- **`@version 1`** on each entry script: an integer, bumped by one per release.
+
 ## 2026-12-08: output test (feat-002)
 
 - **`test/capture.mjs` with `playwright-core` and the system Chromium** (`/usr/bin/chromium`, `CHROMIUM` overrides). Each saved page is served at its real URL through `page.route`; every other request is aborted, so runs are offline and repeatable. Violentmonkey is stood in for by `GM_setClipboard` recording copies and `unsafeWindow = window`; scripts are injected after `load` in `@require` order. Rejected: the `playwright` package (would download its own ~150 MB Chromium), `file://` pages (wrong URL, outside `@match`), a local HTTP server (routing does the same without a port).

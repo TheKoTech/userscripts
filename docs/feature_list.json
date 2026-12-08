@@ -20,8 +20,8 @@
     },
     {
       "id": "feat-006",
-      "name": "Confluence output fixture",
-      "description": "Saved Confluence page(s) from the user in reference/, a fixture in test/capture.mjs for the c2m hooks (#c2m, .c2m-s, unsafeWindow.c2m), recorded expected output",
+      "name": "Confluence output fixture and rename pass",
+      "description": "Saved Confluence page(s) from the user in reference/; a fixture in test/capture.mjs for the c2m hooks (#c2m, .c2m-s, unsafeWindow.c2m); record expected output from the original script; then move to confluence/confluence.user.js, format, rename like feat-003, remove it from .prettierignore",
       "dependencies": [
         "feat-002"
       ],
@@ -31,12 +31,12 @@
     {
       "id": "feat-003",
       "name": "Formatting and rename pass",
-      "description": "Move to archwiki/archwiki.user.js, fluxer/fluxer.user.js and confluence/confluence.user.js, format, rename single-letter functions (refactor-plan.md), add @version; output identical to the feat-002 fixtures",
+      "description": "Move to archwiki/archwiki.user.js and fluxer/fluxer.user.js, format with Prettier, rename single-letter functions (refactor-plan.md), add @version 1; output identical to the feat-002 fixtures. Confluence gets the same pass in feat-006",
       "dependencies": [
         "feat-002"
       ],
-      "status": "todo",
-      "evidence": ""
+      "status": "done",
+      "evidence": "2026-12-08 on the workstation: scripts/check.sh passes (node --check, prettier --check, output test: archwiki-systemd 52, fluxer-kubernetes 8, fluxer-authentication 175 outputs match the originals)"
     },
     {
       "id": "feat-004",
