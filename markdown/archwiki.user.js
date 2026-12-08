@@ -1,13 +1,31 @@
 // ==UserScript==
 // @name         ArchWiki Copy as Markdown
 // @namespace    a2m
-// @version      1
+// @version      2
 // @match        https://wiki.archlinux.org/*
 // @grant        GM_setClipboard
 // @grant        unsafeWindow
 // @run-at       document-idle
 // ==/UserScript==
 (() => {
+  // How the copy buttons look and read. Edit freely: STYLES is added to the page as one <style>.
+  const STYLES = `
+    .a2m-row { display: flex; align-items: center; }
+    .a2m-s { margin: 0 auto 0 .75em; min-width: 0; padding: 4px 6px; flex: none; }
+    .a2m-s svg { width: 18px; height: 18px; }
+    #mw-content-text .a2m-ok { color: #14866d; }
+    #mw-content-text .a2m-fail { color: #d33; }
+  `;
+  const LABEL = 'Copy as markdown';
+  const TOOLTIP = 'Copy section as markdown';
+  const COPIED = (chars) => `Copied ${chars} chars`;
+  const FAILED = 'Copy failed';
+  const COPY_ICON =
+    '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>';
+  // How long the success or failure colour and the changed label stay, in milliseconds.
+  const FLASH_MS = 1500;
+  const LABEL_MS = 2000;
+
   const BLOCK_TAGS = new Set(
     'P DIV UL OL PRE TABLE DL BLOCKQUOTE H1 H2 H3 H4 H5 H6 FIGURE HR'.split(' '),
   );
@@ -217,8 +235,7 @@
       ? GM_setClipboard(text, 'text')
       : await navigator.clipboard.writeText(text);
 
-  const COPY_ICON =
-    '<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-copy preview-icon"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>';
+  document.head.append(Object.assign(document.createElement('style'), { textContent: STYLES }));
 
   // The heading wrapper and its following siblings, up to the next heading of equal or higher rank.
   const sectionMarkdown = (wrapper) => {
@@ -243,8 +260,9 @@
   };
 
   const flash = (button, ok) => {
-    button.style.color = ok ? '#14866d' : '#d33';
-    setTimeout(() => (button.style.color = ''), 1500);
+    const name = ok ? 'a2m-ok' : 'a2m-fail';
+    button.classList.add(name);
+    setTimeout(() => button.classList.remove(name), FLASH_MS);
   };
 
   document.querySelectorAll('#mw-content-text .mw-heading').forEach((wrapper) => {
@@ -252,9 +270,8 @@
     if (!heading) return;
     const button = document.createElement('button');
     button.type = 'button';
-    button.title = 'Copy section as markdown';
+    button.title = TOOLTIP;
     button.className = 'a2m-s cdx-button cdx-button--weight-quiet cdx-button--icon-only';
-    button.style.cssText = 'margin:0 auto 0 .75em;min-width:0;padding:4px 6px;flex:none';
     button.innerHTML = COPY_ICON;
     button.onclick = async () => {
       try {
@@ -264,8 +281,7 @@
         flash(button, 0);
       }
     };
-    wrapper.style.display = 'flex';
-    wrapper.style.alignItems = 'center';
+    wrapper.classList.add('a2m-row');
     heading.after(button);
   });
 
@@ -273,16 +289,16 @@
   pageButton.id = 'a2m';
   pageButton.type = 'button';
   pageButton.className = 'cdx-button cdx-button--weight-quiet cdx-button--action-progressive';
-  pageButton.textContent = 'Copy as markdown';
+  pageButton.textContent = LABEL;
   pageButton.onclick = async () => {
     const markdown = pageMarkdown();
     try {
       await copyText(markdown);
-      pageButton.textContent = 'Copied ' + markdown.length + ' chars';
+      pageButton.textContent = COPIED(markdown.length);
     } catch {
-      pageButton.textContent = 'Copy failed';
+      pageButton.textContent = FAILED;
     }
-    setTimeout(() => (pageButton.textContent = 'Copy as markdown'), 2000);
+    setTimeout(() => (pageButton.textContent = LABEL), LABEL_MS);
   };
   const languageButton = document.getElementById('p-lang-btn'),
     title = document.getElementById('firstHeading');

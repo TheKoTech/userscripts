@@ -72,12 +72,12 @@
     {
       "id": "feat-008",
       "name": "Button styles at the top of each script",
-      "description": "The user owns how the copy buttons look and edits it by hand. Move every inline style (page button, section buttons, feedback colours, icon size) of each entry in markdown/ into plain template-string constants at the top of the file, right after the metadata block. Code and clipboard output unchanged; no @grant change. Open question for the user: per-property inline strings as today, or one CSS block injected as a <style> element (allows :hover/:focus)",
+      "description": "The user owns how the copy buttons look and edits it by hand. At the top of each entry in markdown/: STYLES (one CSS block added as a <style>: buttons, host layout tweaks, flash colours, icon size), LABEL, TOOLTIP, COPIED(chars), FAILED, COPY_ICON (no size), FLASH_MS, LABEL_MS. Exact port of today's look; clipboard output and @grant unchanged; versions ArchWiki 2, Fluxer 3, Confluence 3",
       "dependencies": [
         "feat-004"
       ],
-      "status": "todo",
-      "evidence": ""
+      "status": "done",
+      "evidence": "2026-12-08 on the workstation: scripts/check.sh passes (node --check, prettier, all 318 outputs match). One-off computed-style comparison on the saved pages with their CSS (old vs new scripts): page buttons, section buttons, icons and host elements equal; remaining differences also appear old-vs-old (Confluence column width, ArchWiki colour transition). Not seen live yet: the user checks the buttons after auto-update, Confluence especially (CSP unknown)"
     }
   ]
 }

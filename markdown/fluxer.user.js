@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Fluxer Docs Copy as Markdown
 // @namespace    a2m
-// @version      2
+// @version      3
 // @match        https://docs.fluxer.com/*
 // @match        https://docs.fluxer.app/*
 // @grant        GM_setClipboard
@@ -9,6 +9,45 @@
 // @run-at       document-idle
 // ==/UserScript==
 (() => {
+  // How the copy buttons look and read. Edit freely: STYLES is added to the page as one <style>.
+  const STYLES = `
+    .a2m-header { display: flex; align-items: center; flex-wrap: wrap; gap: .5rem 1rem; }
+    #a2m {
+      margin: 0 0 0 auto;
+      padding: .3rem .75rem;
+      border: 1px solid var(--sl-color-gray-5);
+      border-radius: .5rem;
+      background: none;
+      color: var(--sl-color-gray-2);
+      font-size: var(--sl-text-sm);
+      cursor: pointer;
+      flex: none;
+    }
+    .a2m-s {
+      display: inline-flex;
+      vertical-align: middle;
+      margin: 0 0 0 .4em;
+      padding: .15em;
+      border: 0;
+      border-radius: .25rem;
+      background: none;
+      color: var(--sl-color-gray-3);
+      cursor: pointer;
+    }
+    .a2m-s svg { width: .7em; height: .7em; }
+    .a2m-s.a2m-ok { color: var(--sl-color-green); }
+    .a2m-s.a2m-fail { color: var(--sl-color-red); }
+  `;
+  const LABEL = 'Copy as markdown';
+  const TOOLTIP = 'Copy section as markdown';
+  const COPIED = (chars) => `Copied ${chars} chars`;
+  const FAILED = 'Copy failed';
+  const COPY_ICON =
+    '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>';
+  // How long the success or failure colour and the changed label stay, in milliseconds.
+  const FLASH_MS = 1500;
+  const LABEL_MS = 2000;
+
   const BLOCK_TAGS = new Set(
     'P DIV UL OL PRE TABLE DL BLOCKQUOTE H1 H2 H3 H4 H5 H6 FIGURE HR ASIDE DETAILS SUMMARY SECTION STARLIGHT-TABS FLX-ROUTE-HEADER'.split(
       ' ',
@@ -241,8 +280,7 @@
       ? GM_setClipboard(text, 'text')
       : await navigator.clipboard.writeText(text);
 
-  const COPY_ICON =
-    '<svg xmlns="http://www.w3.org/2000/svg" width="0.7em" height="0.7em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>';
+  document.head.append(Object.assign(document.createElement('style'), { textContent: STYLES }));
 
   // Heading level of a bare heading or a heading wrapper; 9 for anything else.
   const headingLevel = (element) => {
@@ -272,8 +310,9 @@
   };
 
   const flash = (button, ok) => {
-    button.style.color = ok ? 'var(--sl-color-green)' : 'var(--sl-color-red)';
-    setTimeout(() => (button.style.color = ''), 1500);
+    const name = ok ? 'a2m-ok' : 'a2m-fail';
+    button.classList.add(name);
+    setTimeout(() => button.classList.remove(name), FLASH_MS);
   };
 
   document
@@ -285,10 +324,8 @@
       if (!heading || !heading.id) return;
       const button = document.createElement('button');
       button.type = 'button';
-      button.title = 'Copy section as markdown';
+      button.title = TOOLTIP;
       button.className = 'a2m-s';
-      button.style.cssText =
-        'display:inline-flex;vertical-align:middle;margin:0 0 0 .4em;padding:.15em;border:0;border-radius:.25rem;background:none;color:var(--sl-color-gray-3);cursor:pointer';
       button.innerHTML = COPY_ICON;
       button.onclick = async () => {
         try {
@@ -306,23 +343,17 @@
   const pageButton = document.createElement('button');
   pageButton.id = 'a2m';
   pageButton.type = 'button';
-  pageButton.textContent = 'Copy as markdown';
-  pageButton.style.cssText =
-    'margin:0 0 0 auto;padding:.3rem .75rem;border:1px solid var(--sl-color-gray-5);border-radius:.5rem;background:none;color:var(--sl-color-gray-2);font-size:var(--sl-text-sm);cursor:pointer;flex:none';
+  pageButton.textContent = LABEL;
   pageButton.onclick = async () => {
     const markdown = pageMarkdown();
     try {
       await copyText(markdown);
-      pageButton.textContent = 'Copied ' + markdown.length + ' chars';
+      pageButton.textContent = COPIED(markdown.length);
     } catch {
-      pageButton.textContent = 'Copy failed';
+      pageButton.textContent = FAILED;
     }
-    setTimeout(() => (pageButton.textContent = 'Copy as markdown'), 2000);
+    setTimeout(() => (pageButton.textContent = LABEL), LABEL_MS);
   };
-  const header = title.parentElement;
-  header.style.display = 'flex';
-  header.style.alignItems = 'center';
-  header.style.flexWrap = 'wrap';
-  header.style.gap = '.5rem 1rem';
+  title.parentElement.classList.add('a2m-header');
   title.after(pageButton);
 })();

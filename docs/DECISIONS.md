@@ -2,6 +2,15 @@
 
 Agent-made technical choices; the user may override any of them. Entry format: what was chosen, why, what was rejected. Newest first.
 
+## 2026-12-08 Button settings at the top of each script (feat-008)
+
+- **Constants as the first lines inside the IIFE**, not above it: the output test injects each script as a classic `<script>`, where top-level `const` would become page globals.
+- **`STYLES`, not `CSS`**: a constant named `CSS` hides the browser's `CSS` object, and Fluxer calls `CSS.escape`.
+- **`<style>` via `document.head.append`**, no `GM_addStyle`: no `@grant` change. ArchWiki and docs.fluxer.com send no CSP; the work Confluence is unchecked (user verifies on next use). Rejected: `GM_addStyle` (new grant).
+- **Host tweaks as classes** (`a2m-row`, `a2m-header`) and flash as classes (`a2m-ok`/`a2m-fail`, `c2m-ok`/`c2m-fail`). ArchWiki's Codex button colours outrank a single class, so its flash rules are scoped `#mw-content-text`.
+- **Icon size in CSS only**; the SVG has no `width`/`height` and is identical in all three files. One copy per script, no shared `@require` file (user agreed; see the no-shared-helper entry).
+- **Verified by computed styles**: a one-off local script loaded each saved page with its CSS and compared the buttons, icons and changed host elements before and after; all equal except noise also seen old-vs-old (Confluence column width, ArchWiki colour transition).
+
 ## 2026-12-08 No shared helper; Confluence fixtures by canonical link
 
 - **No `markdown-shared.js` / `@require`.** Revises the layout entry below. What all three entries share is about ten lines (whitespace-aware emphasis, clipboard write); ArchWiki and Fluxer also share about 35 lines of list, table and definition-list rendering, which Confluence does differently. A published helper pinned by SHA would add a second file to every install, a two-commit release for any helper change, and a harness path for it. That costs more than the duplicate lines. Rejected: the pinned `@require` helper (previous plan), a bundler. Revisit if a fourth Markdown script appears.

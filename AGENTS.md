@@ -16,6 +16,8 @@ Control: delegated
 
 Follow the `plan-workflow` skill. The user owns behavior (what gets copied, buttons, sites); the agent owns code. Record technical choices in `docs/DECISIONS.md`.
 
+Interview the user with the `grilling` skill for every open behavior question (specs, buttons, output changes) and wait for answers before planning.
+
 ## Working rules
 
 - Clipboard output is the contract: blank lines, final newline, link URLs, table escaping, list indentation. Any change to it needs the user's OK.

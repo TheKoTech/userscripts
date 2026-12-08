@@ -1,13 +1,39 @@
 // ==UserScript==
 // @name         Confluence Copy as Markdown
 // @namespace    c2m
-// @version      2
+// @version      3
 // @match        https://wiki.maxim-team.ru/*
 // @grant        GM_setClipboard
 // @grant        unsafeWindow
 // @run-at       document-idle
 // ==/UserScript==
 (() => {
+  // How the copy buttons look and read. Edit freely: STYLES is added to the page as one <style>.
+  const STYLES = `
+    .c2m-s {
+      margin-left: .5em;
+      padding: 2px 4px;
+      border: 0;
+      background: none;
+      cursor: pointer;
+      color: var(--ds-icon-subtle, #6b778c);
+      vertical-align: middle;
+      line-height: 0;
+    }
+    .c2m-s svg, #c2m svg { width: 14px; height: 14px; }
+    .c2m-s.c2m-ok { color: #14866d; }
+    .c2m-s.c2m-fail { color: #d33; }
+  `;
+  const LABEL = 'Copy as markdown';
+  const TOOLTIP = 'Copy section as markdown';
+  const COPIED = (chars) => `Copied ${chars} chars`;
+  const FAILED = 'Copy failed';
+  const COPY_ICON =
+    '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>';
+  // How long the success or failure colour and the changed label stay, in milliseconds.
+  const FLASH_MS = 1500;
+  const LABEL_MS = 2000;
+
   const BLOCK_TAGS = new Set(
     'P DIV UL OL PRE TABLE DL BLOCKQUOTE H1 H2 H3 H4 H5 H6 FIGURE HR'.split(' '),
   );
@@ -306,22 +332,20 @@
       ? GM_setClipboard(text, 'text')
       : await navigator.clipboard.writeText(text);
 
-  const COPY_ICON =
-    '<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>';
+  document.head.append(Object.assign(document.createElement('style'), { textContent: STYLES }));
 
   const flash = (button, ok) => {
-    button.style.color = ok ? '#14866d' : '#d33';
-    setTimeout(() => (button.style.color = ''), 1500);
+    const name = ok ? 'c2m-ok' : 'c2m-fail';
+    button.classList.add(name);
+    setTimeout(() => button.classList.remove(name), FLASH_MS);
   };
 
   content.querySelectorAll(HEADINGS).forEach((heading) => {
     if (heading.closest('table')) return;
     const button = document.createElement('button');
     button.type = 'button';
-    button.title = 'Copy section as markdown';
+    button.title = TOOLTIP;
     button.className = 'c2m-s';
-    button.style.cssText =
-      'margin-left:.5em;padding:2px 4px;border:0;background:none;cursor:pointer;color:var(--ds-icon-subtle,#6b778c);vertical-align:middle;line-height:0';
     button.innerHTML = COPY_ICON;
     button.onclick = async (event) => {
       event.preventDefault();
@@ -336,7 +360,6 @@
     heading.appendChild(button);
   });
 
-  const LABEL = 'Copy as markdown';
   const pageButton = document.createElement('a');
   pageButton.id = 'c2m';
   pageButton.href = '#';
@@ -348,11 +371,11 @@
     const markdown = pageMarkdown();
     try {
       await copyText(markdown);
-      label().textContent = 'Copied ' + markdown.length + ' chars';
+      label().textContent = COPIED(markdown.length);
     } catch {
-      label().textContent = 'Copy failed';
+      label().textContent = FAILED;
     }
-    setTimeout(() => (label().textContent = LABEL), 2000);
+    setTimeout(() => (label().textContent = LABEL), LABEL_MS);
   };
   const menuBar = document.querySelector('#navigation .ajs-menu-bar');
   if (menuBar) {
