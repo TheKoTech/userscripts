@@ -68,6 +68,16 @@
       ],
       "status": "done",
       "evidence": "2026-12-08 on the workstation: scripts/check.sh passes; fluxer-docker 16 outputs recorded after review, only the tab-label lines changed; the other 235 outputs unchanged. Live check on docs.fluxer.com waits for the user (feat-005)"
+    },
+    {
+      "id": "feat-008",
+      "name": "Button styles at the top of each script",
+      "description": "The user owns how the copy buttons look and edits it by hand. Move every inline style (page button, section buttons, feedback colours, icon size) of each entry in markdown/ into plain template-string constants at the top of the file, right after the metadata block. Code and clipboard output unchanged; no @grant change. Open question for the user: per-property inline strings as today, or one CSS block injected as a <style> element (allows :hover/:focus)",
+      "dependencies": [
+        "feat-004"
+      ],
+      "status": "todo",
+      "evidence": ""
     }
   ]
 }

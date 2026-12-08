@@ -15,4 +15,4 @@ Per-feature detail and evidence: [feature_list.json](feature_list.json). Why eac
 
 ## Next step
 
-The refactor is complete. Not yet seen live: a section copy and the Confluence commit-conventions page (fixed code panels); check them on next use. No open work.
+The refactor is complete. Not yet seen live: a section copy and the Confluence commit-conventions page (fixed code panels); check them on next use. Open: feat-008 (button styles at the top of each file, for the user to edit).
